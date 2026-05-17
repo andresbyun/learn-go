@@ -14,6 +14,9 @@ func main() {
 		fmt.Fprintf(w, "Hello, requested: %s\n", r.URL.Path)
 	})
 
+	fs := http.FileServer(http.Dir("static"))
+	http.Handle("/static/", http.StripPrefix("/static/", fs))
+
 	x := fmt.Sprintf(":%d", port)
 	fmt.Printf("Serving to http://localhost%s!\n", x)
 	http.ListenAndServe(x, nil)
